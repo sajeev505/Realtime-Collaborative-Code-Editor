@@ -1,0 +1,18 @@
+* {
+    font-variant-ligatures: none;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--bg-primary, #0f172a);
+    color: var(--text-primary, #f1f5f9);
+}
+
+#root {
+    height: 100vh;
+    overflow: hidden;
+}

@@ -1,0 +1,1095 @@
+/* VS Code-like Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;500;600&display=swap');
+
+:root {
+    /* VS Code Dark Theme Colors */
+    --vscode-bg-primary: #1e1e1e;
+    --vscode-bg-secondary: #252526;
+    --vscode-bg-tertiary: #2d2d30;
+    --vscode-bg-hover: #2a2d2e;
+    --vscode-bg-active: #37373d;
+    --vscode-text-primary: #cccccc;
+    --vscode-text-secondary: #858585;
+    --vscode-text-disabled: #6a6a6a;
+    --vscode-border: #3e3e42;
+    --vscode-accent: #007acc;
+    --vscode-accent-hover: #005a9e;
+    --vscode-blue-dark: #0e639c;
+    --vscode-blue-darker: #094c7a;
+    --vscode-tab-active: #1e1e1e;
+    --vscode-tab-inactive: #2d2d30;
+    --vscode-statusbar: #007acc;
+    --vscode-activitybar: #2d2d30;
+    --vscode-sidebar: #252526;
+    
+    /* Legacy support */
+    --primary: var(--vscode-accent);
+    --primary-hover: var(--vscode-accent-hover);
+    --secondary: var(--vscode-accent);
+    --success: #4ec9b0;
+    --danger: #f48771;
+    --danger-hover: #c24038;
+    --bg-primary: var(--vscode-bg-primary);
+    --bg-secondary: var(--vscode-bg-secondary);
+    --bg-card: var(--vscode-bg-tertiary);
+    --text-primary: var(--vscode-text-primary);
+    --text-secondary: var(--vscode-text-secondary);
+    --border: var(--vscode-border);
+    --input-bg: var(--vscode-bg-tertiary);
+    --input-border: var(--vscode-border);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    margin: 0;
+    padding: 0;
+    color: var(--vscode-text-primary);
+    background: var(--vscode-bg-primary);
+}
+
+.homePageWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--vscode-blue-darker) 0%, var(--vscode-blue-dark) 100%);
+    padding: 20px;
+}
+
+.formWrapper {
+    background: rgba(30, 30, 30, 0.92);
+    padding: 40px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 25px 50px -20px rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.mainLabel {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.homePageLogo {
+    height: 60px;
+    margin: 0 auto 24px;
+    display: block;
+}
+
+.inputBox {
+    padding: 12px 16px;
+    border-radius: 8px;
+    outline: none;
+    border: 1px solid var(--input-border);
+    background: var(--input-bg);
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 400;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.inputBox:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.inputBox::placeholder {
+    color: var(--text-secondary);
+}
+
+.btn {
+    border: none;
+    padding: 6px 12px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    width: 100%;
+    background: transparent;
+    color: var(--vscode-text-primary);
+    text-align: left;
+}
+
+.btn:hover {
+    background: var(--vscode-bg-hover);
+}
+
+.joinBtn {
+    background: var(--vscode-accent);
+    color: white;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.joinBtn:hover {
+    background: var(--vscode-accent-hover);
+}
+
+.copyBtn {
+    background: transparent;
+    color: var(--vscode-text-primary);
+}
+
+.copyBtn:hover {
+    background: var(--vscode-bg-hover);
+}
+
+.leaveBtn {
+    background: transparent;
+    color: var(--vscode-text-primary);
+    margin-top: 4px;
+}
+
+.leaveBtn:hover {
+    background: var(--vscode-bg-hover);
+    color: var(--danger);
+}
+
+.createInfo {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.createNewBtn {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.createNewBtn:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+.mainWrap {
+    display: grid;
+    grid-template-columns: 60px 260px 1fr;
+    grid-template-rows: 1fr 22px;
+    height: 100vh;
+    background: var(--vscode-bg-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.mainWrap.sidebar-closed {
+    grid-template-columns: 60px 0 1fr;
+}
+
+@media screen and (max-width: 768px) {
+    .mainWrap {
+        grid-template-columns: 54px 200px 1fr;
+    }
+    .mainWrap.sidebar-closed {
+        grid-template-columns: 54px 0 1fr;
+    }
+}
+
+/* Activity Bar (Left) */
+.activityBar {
+    width: 60px;
+    background: linear-gradient(180deg, var(--vscode-blue-darker), #0a3d66);
+    border-right: 1px solid var(--vscode-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+    z-index: 100;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+}
+
+.activityBarIcon {
+    width: 100%;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #a7c7ff;
+    font-size: 20px;
+    transition: all 0.15s ease;
+    position: relative;
+}
+
+.activityBarIcon:hover {
+    color: var(--vscode-text-primary);
+    background: var(--vscode-bg-hover);
+}
+
+.activityBarIcon.active {
+    color: #ffffff;
+    border-left: 2px solid var(--vscode-accent);
+}
+
+.activityBarIcon.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--vscode-accent);
+}
+
+.sidebarToggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1001;
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    border: none;
+    border-left: 1px solid var(--vscode-border);
+    color: var(--vscode-text-secondary);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+.sidebarToggle--floating {
+    position: absolute;
+    left: 60px;
+    top: 12px;
+    border: 1px solid var(--vscode-border);
+    background: var(--vscode-bg-tertiary);
+    border-radius: 4px;
+    width: 28px;
+    height: 28px;
+    z-index: 120;
+}
+
+.sidebarToggle:hover {
+    background: var(--vscode-bg-hover);
+    color: var(--vscode-text-primary);
+}
+
+.aside.closed .sidebarToggle {
+    position: relative;
+    width: 100%;
+    height: 32px;
+    border-left: none;
+    border-bottom: 1px solid var(--vscode-border);
+}
+
+.aside {
+    background: var(--vscode-sidebar);
+    padding: 0;
+    color: var(--vscode-text-primary);
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--vscode-border);
+    overflow: hidden;
+    transition: all 0.2s ease;
+    width: 100%;
+    position: relative;
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.aside.closed {
+    width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+}
+
+.aside.closed .asideInner {
+    display: none;
+}
+
+.aside.closed .logo,
+.aside.closed .fileTree,
+.aside.closed h3,
+.aside.closed .clientsList,
+.aside.closed .settingsBtn,
+.aside.closed .btn,
+.aside.closed .themeMenu {
+    display: none;
+}
+
+.aside.closed .sidebarToggle {
+    display: flex;
+}
+
+.asideInner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 8px;
+}
+
+.sidebarHeader {
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--vscode-text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--vscode-border);
+    margin: 0 -8px 8px -8px;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.clientsList {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 8px;
+    padding: 0 4px;
+}
+
+.client {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: 3px;
+    background: transparent;
+    transition: background 0.15s ease;
+}
+
+.client:hover {
+    background: var(--vscode-bg-hover);
+}
+
+.userName {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--vscode-text-primary);
+    flex: 1;
+}
+
+.clientFileBadge {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--vscode-text-secondary);
+    background: transparent;
+    padding: 0;
+    margin-left: auto;
+    opacity: 0.8;
+}
+
+.logo {
+    display: none;
+}
+
+.logoImage {
+    display: none;
+}
+
+.aside h3 {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--vscode-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 8px 0;
+    padding: 8px 12px;
+}
+
+.seLang {
+    border: 1px solid var(--input-border);
+    width: 100%;
+    margin-top: 8px;
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 400;
+    background: var(--input-bg);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.seLang:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.aside label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.CodeMirror {
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace !important;
+    width: 100%;
+    height: 100% !important;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 0;
+    flex: 1;
+    min-height: 0;
+    background: var(--vscode-bg-primary);
+    color: var(--vscode-text-primary);
+}
+
+.CodeMirror-scroll {
+    padding: 16px;
+    min-height: 0;
+    height: 100%;
+}
+
+.CodeMirror-wrap {
+    height: 100%;
+}
+
+.CodeMirror-sizer {
+    min-height: 100% !important;
+}
+
+.CodeMirror-gutters {
+    background: var(--vscode-bg-secondary) !important;
+    border-right: 1px solid var(--vscode-border);
+}
+
+.editorWrap {
+    background: var(--vscode-bg-primary);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    grid-row: 1;
+    grid-column: 3;
+    min-width: 0;
+    min-height: 0;
+}
+
+.editorWrap textarea {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 1px;
+    height: 1px;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.editorContent {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--vscode-bg-primary);
+    position: relative;
+    overflow: hidden;
+}
+
+.editorContent > textarea {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 1px;
+    height: 1px;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+.editorContent .CodeMirror {
+    height: 100% !important;
+    flex: 1;
+    display: block !important;
+    position: relative;
+    cursor: text;
+}
+
+.editorContent .CodeMirror .CodeMirror-cursor {
+    display: block !important;
+    visibility: visible !important;
+}
+
+.editorContent .CodeMirror .CodeMirror-lines {
+    cursor: text;
+}
+
+.editorContent .CodeMirror .CodeMirror-scroll {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: auto !important;
+    height: 100%;
+}
+
+.editorContent .CodeMirror .CodeMirror-lines {
+    padding: 16px;
+}
+
+.statusBar {
+    grid-row: 2;
+    grid-column: 1 / 4;
+    background: linear-gradient(90deg, var(--vscode-blue-darker), var(--vscode-accent));
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    height: 22px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    font-size: 12px;
+    color: #f5f7fb;
+    z-index: 10;
+}
+
+.statusBarItem {
+    padding: 0 8px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    color: inherit;
+}
+
+.statusBarItem:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.statusBarItem:not(:last-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* File Tree Styles */
+.fileTree {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin: 0;
+}
+
+.fileTreeHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--vscode-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 0 4px;
+}
+
+.addFileBtn {
+    width: 20px;
+    height: 20px;
+    border: none;
+    background: transparent;
+    color: var(--vscode-text-secondary);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+    padding: 0;
+    line-height: 1;
+}
+
+.addFileBtn:hover {
+    background: var(--vscode-bg-hover);
+    color: var(--vscode-text-primary);
+}
+
+.fileTreeContent {
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 4px 0;
+}
+
+.fileTreeContent::-webkit-scrollbar {
+    width: 10px;
+}
+
+.fileTreeContent::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.fileTreeContent::-webkit-scrollbar-thumb {
+    background: var(--vscode-border);
+    border-radius: 5px;
+}
+
+.fileTreeContent::-webkit-scrollbar-thumb:hover {
+    background: var(--vscode-text-secondary);
+}
+
+.fileItem {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px 3px 20px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    position: relative;
+    font-size: 13px;
+    user-select: none;
+    min-height: 22px;
+}
+
+.fileItem:hover {
+    background: var(--vscode-bg-hover);
+}
+
+.fileItem.active {
+    background: var(--vscode-bg-active);
+    color: var(--vscode-text-primary);
+}
+
+.fileItem.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--vscode-accent);
+}
+
+.fileItem:hover .fileActions {
+    opacity: 1;
+}
+
+.fileIcon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.fileName {
+    flex: 1;
+    font-size: 13px;
+    color: var(--vscode-text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fileActions {
+    display: flex;
+    gap: 4px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.filePresenceDots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 8px;
+}
+
+.presenceDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-flex;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.presenceDot.more {
+    width: auto;
+    height: auto;
+    padding: 0 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 10px;
+    color: var(--text-secondary);
+}
+
+.fileActionBtn {
+    background: transparent;
+    border: none;
+    color: var(--vscode-text-secondary);
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 12px;
+    transition: all 0.15s ease;
+    opacity: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fileItem:hover .fileActionBtn {
+    opacity: 1;
+}
+
+.fileActionBtn:hover {
+    background: var(--vscode-bg-hover);
+    color: var(--vscode-text-primary);
+}
+
+.fileRenameInput {
+    flex: 1;
+    padding: 2px 6px;
+    border: 1px solid var(--vscode-accent);
+    border-radius: 3px;
+    background: var(--vscode-bg-tertiary);
+    color: var(--vscode-text-primary);
+    font-size: 13px;
+    outline: none;
+}
+
+.fileRenameInput::placeholder {
+    color: var(--vscode-text-secondary);
+}
+
+.emptyFileTree {
+    text-align: center;
+    padding: 20px;
+    color: var(--vscode-text-secondary);
+}
+
+.emptyFileTree p {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+}
+
+.createFirstFileBtn {
+    padding: 6px 12px;
+    font-size: 13px;
+    background: var(--vscode-accent);
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.createFirstFileBtn:hover {
+    background: var(--vscode-accent-hover);
+}
+
+.newFileInputContainer {
+    padding: 8px 12px;
+    margin-bottom: 4px;
+}
+
+.newFileInput {
+    width: 100%;
+    padding: 4px 8px;
+    border: 1px solid var(--vscode-accent);
+    border-radius: 3px;
+    background: var(--vscode-bg-tertiary);
+    color: var(--vscode-text-primary);
+    font-size: 13px;
+    outline: none;
+    transition: all 0.15s ease;
+}
+
+.newFileInput::placeholder {
+    color: var(--vscode-text-secondary);
+}
+
+.newFileInput:focus {
+    border-color: var(--vscode-accent);
+    box-shadow: 0 0 0 1px var(--vscode-accent);
+}
+
+/* Tabs Styles */
+.tabsContainer {
+    display: flex;
+    background: var(--vscode-bg-tertiary);
+    border-bottom: 1px solid var(--vscode-border);
+    overflow-x: auto;
+    overflow-y: hidden;
+    height: 35px;
+    min-height: 35px;
+    flex-shrink: 0;
+    border-top: 1px solid var(--vscode-border);
+}
+
+.tabsContainer::-webkit-scrollbar {
+    height: 0;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 16px;
+    background: var(--vscode-tab-inactive);
+    border-right: 1px solid var(--vscode-border);
+    cursor: pointer;
+    transition: background 0.15s ease;
+    white-space: nowrap;
+    min-width: 80px;
+    max-width: 200px;
+    height: 35px;
+    position: relative;
+}
+
+.tab:hover {
+    background: var(--vscode-bg-hover);
+}
+
+.tab.active {
+    background: var(--vscode-tab-active);
+    color: var(--vscode-text-primary);
+}
+
+.tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--vscode-accent);
+}
+
+.tabIcon {
+    font-size: 14px;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tabName {
+    flex: 1;
+    font-size: 13px;
+    color: var(--vscode-text-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tabCloseBtn {
+    background: transparent;
+    border: none;
+    color: var(--vscode-text-secondary);
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 16px;
+    line-height: 1;
+    transition: all 0.15s ease;
+    opacity: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+}
+
+.tab:hover .tabCloseBtn {
+    opacity: 1;
+}
+
+.tabCloseBtn:hover {
+    background: var(--vscode-bg-hover);
+    color: var(--vscode-text-primary);
+}
+
+/* No File Selected */
+.noFileSelected {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--vscode-text-secondary);
+    text-align: center;
+}
+
+.noFileSelected p {
+    font-size: 16px;
+    margin: 0 0 8px 0;
+    color: var(--vscode-text-primary);
+}
+
+.noFileSelected .hint {
+    font-size: 13px;
+    color: var(--vscode-text-secondary);
+}
+
+/* Settings Button and Theme Menu */
+.settingsBtn {
+    width: 100%;
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--vscode-text-secondary);
+    border: none;
+    border-radius: 3px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: auto;
+}
+
+.settingsBtn:hover {
+    background: var(--vscode-bg-hover);
+    color: var(--vscode-text-primary);
+}
+
+.themeMenu {
+    position: absolute;
+    bottom: 50px;
+    left: 8px;
+    right: 8px;
+    background: var(--vscode-bg-tertiary);
+    border: 1px solid var(--vscode-border);
+    border-radius: 3px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+    max-height: 400px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.themeMenuHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--vscode-border);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--vscode-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.closeThemeMenu {
+    background: transparent;
+    border: none;
+    color: var(--vscode-text-secondary);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 3px;
+    transition: all 0.15s ease;
+}
+
+.closeThemeMenu:hover {
+    background: var(--vscode-bg-hover);
+    color: var(--vscode-text-primary);
+}
+
+.themeMenuContent {
+    padding: 8px;
+    overflow-y: auto;
+    max-height: 350px;
+}
+
+.themeMenuContent::-webkit-scrollbar {
+    width: 10px;
+}
+
+.themeMenuContent::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.themeMenuContent::-webkit-scrollbar-thumb {
+    background: var(--vscode-border);
+    border-radius: 5px;
+}
+
+.themeMenuContent::-webkit-scrollbar-thumb:hover {
+    background: var(--vscode-text-secondary);
+}
+
+.themeSelect {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid var(--vscode-border);
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 400;
+    background: var(--vscode-bg-primary);
+    color: var(--vscode-text-primary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.themeSelect:focus {
+    border-color: var(--vscode-accent);
+    outline: none;
+    box-shadow: 0 0 0 1px var(--vscode-accent);
+}
+
+/* Remote Cursor Styles */
+.remoteCursor {
+    position: relative;
+    display: inline-block;
+    pointer-events: none;
+    vertical-align: top;
+    line-height: 1;
+}
+
+.remoteCursorCaret {
+    width: 2px;
+    display: inline-block;
+    vertical-align: top;
+    margin: 0;
+    position: relative;
+    top: 0;
+}
+
+.remoteCursorLabel {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 999px;
+    color: #0f172a;
+    margin-top: 2px;
+}
